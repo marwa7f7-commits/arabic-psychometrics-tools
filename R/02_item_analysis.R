@@ -1,6 +1,7 @@
 # Run from the repository root. Step 01 scores the raw data once.
 args <- commandArgs(trailingOnly = TRUE)
 prep <- new.env()
+prep$require_ids <- TRUE
 sys.source("R/01_data_preparation.R", envir = prep)
 out <- prep$dest
 items <- prep$items

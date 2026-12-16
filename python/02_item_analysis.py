@@ -97,7 +97,7 @@ def analyze(folder, dest):
 if __name__ == "__main__":
     source = Path(sys.argv[1] if len(sys.argv)>1 else "psychometrics-demo")
     # Step 01 prints its newly created directory after "flags. ".
-    run = subprocess.run([sys.executable, "python/01_data_preparation.py", str(source)],
+    run = subprocess.run([sys.executable, "python/01_data_preparation.py", str(source), "--require-ids"],
                          check=True, stdout=subprocess.PIPE, text=True)
     print(run.stdout.strip())
     output = Path(run.stdout.strip().split("flags. ", 1)[1])

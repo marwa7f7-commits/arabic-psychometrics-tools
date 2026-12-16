@@ -1,74 +1,65 @@
 # Arabic Psychometrics Tools
 
-A research toolkit in development for researchers who adapt, evaluate, and interpret Arabic-language psychological scales in clinical and community samples.
-
-**Project status** · Planning and documentation. The R and Python scripts are under development. No analyses are runnable yet.
-
-## ملخص عربي
+Research scripts in R and Python for evaluating Arabic-language psychological scales. The toolkit includes synthetic data, worked examples, Arabic guides and reproducible checks. The current development version has been tested on simulated data. Review the model assumptions and scoring rules for your study before using results in research.
 
 <div dir="rtl">
 
-يهدف المشروع إلى مساعدة الباحثين على دراسة الخصائص السيكومترية للمقاييس النفسية الإكلينيكية باللغة العربية باستخدام لغتَي R وPython. يبدأ العمل بفحص بيانات البنود وتصحيحها، ويشمل تقدير الثبات، وجمع أدلة الصدق المرتبطة بالبنية الداخلية، وفحص تكافؤ القياس بين المجموعات، وبناء معايير مرجعية عند توافر عينة مناسبة.
+## أدوات القياس النفسي العربية
 
-سترافق كل أداة أمثلة ببيانات اصطناعية وإرشادات عربية لقراءة النتائج وكتابتها في الأبحاث. المشروع حاليًا في مرحلة الإعداد، ولم تُنشر أكواد التحليل بعد.
+يوفر المشروع ثماني أدوات لفحص بيانات البنود وتقدير الثبات ودراسة البنية العاملية وتكافؤ القياس وأدلة الصدق وبناء جداول الدرجات. ابدئي بتجربة البيانات الاصطناعية، ثم راجعي دليل الأداة ومفتاح تصحيح المقياس قبل استخدام بياناتك. نتائج المثال تعليمية ولا تصلح للتشخيص أو كمعايير سكانية.
 
 </div>
 
-## Research questions and planned tools
+## Run the example
 
-| Research question | Planned analysis | What to report |
-| --- | --- | --- |
-| Are responses coded correctly? | Check response ranges, missing values and reverse scoring | Flagged items and scoring decisions |
-| How consistent are scores on each subscale? | Cronbach’s alpha and model-based McDonald’s omega | Estimates, uncertainty and the model used for omega |
-| What factor structure might explain the responses? | Exploratory factor analysis (EFA) with parallel analysis | Factor retention, extraction, rotation and loadings |
-| Does a prespecified model fit the data? | Confirmatory factor analysis (CFA) | Estimator, loadings, fit indices and residuals |
-| Are scores comparable across groups? | Measurement invariance using multigroup CFA | Constraints tested, model comparisons and supported interpretations |
-| How does a score compare with a reference sample? | Norm development | Percentile ranks, sample characteristics and limits of use |
+Download the repository, extract it and open a terminal in the directory containing the R, python and psychometrics-demo folders. Choose one command. The first example requires only base R or Python 3.9+.
 
-## Getting started
-
-While the scripts are in development, use the example below to plan your data file. Save a UTF-8 CSV with one row per respondent and one column per item. Use a separate column for group membership.
-
-```csv
-id,group,item_01,item_02,item_03,item_04
-S01,A,1,2,4,3
-S02,B,3,4,1,2
-S03,A,2,,3,4
+```sh
+Rscript R/01_data_preparation.R
 ```
 
-These fictional rows illustrate the file format only. They are too few for psychometric analysis. In this example, responses range from 1 to 4 and a blank cell indicates a missing response.
+```sh
+python python/01_data_preparation.py
+```
 
-Keep a codebook with Arabic item labels, response anchors, subscale membership and scoring direction. For a reverse-keyed item on this 1–4 scale, the recoded response is `5 - response`. Preserve missing values and keep the original responses unchanged.
+Look in the new folder under outputs. In the original example, 600 records should produce zero flags. The corrected subscale sums for S001 are 18, 15 and 14. If the results differ, check your input folder before continuing.
 
-### Planned workflow
+## Choose an analysis
 
-1. Choose R or Python for the analysis you need. Each language will have its own setup guide and list of supported methods.
-2. Run the worked example on synthetic data and compare your output with the documented results.
-3. Work locally on a copy of your data. Specify item columns, reverse keys, response categories and missing-data rules. Exclude IDs and group labels from scale scores.
-4. Choose the analysis that answers your research question. For example, if you have a prespecified two-factor model, start with CFA. When exploring a new structure, plan to evaluate it in an independent sample.
-5. Record software versions, estimation choices, warnings and exclusions alongside the results.
+| Task | R | Python | الدليل العربي |
+|---|---|---|---|
+| Screen, reverse-score and sum | [01](R/01_data_preparation.R) | [01](python/01_data_preparation.py) | [تجهيز البيانات](docs/ar/01_data_preparation.md) |
+| Descriptives and item analysis | [02](R/02_item_analysis.R) | [02](python/02_item_analysis.py) | [تحليل البنود](docs/ar/02_item_analysis.md) |
+| Reliability and uncertainty | [03](R/03_reliability.R) | [03](python/03_reliability.py) | [الثبات](docs/ar/03_reliability.md) |
+| Exploratory factor analysis | [04](R/04_efa.R) | [04](python/04_efa.py) | [التحليل الاستكشافي](docs/ar/04_efa.md) |
+| Confirmatory factor analysis | [05](R/05_cfa.R) | [05](python/05_cfa.py) | [التحليل التوكيدي](docs/ar/05_cfa.md) |
+| Independent-group invariance | [06](R/06_invariance.R) | [06](python/06_invariance.py) | [تكافؤ القياس](docs/ar/06_invariance.md) |
+| Convergent and discriminant evidence | [07](R/07_validity.R) | [07](python/07_validity.py) | [أدلة الصدق](docs/ar/07_validity.md) |
+| Empirical reference tables | [08](R/08_norms.R) | [08](python/08_norms.py) | [جداول الدرجات](docs/ar/08_norms.md) |
 
-## Repository guide
+## Additional dependencies
 
-| Path | Purpose |
-| --- | --- |
-| `R/` | R scripts and setup instructions |
-| `python/` | Python scripts and dependencies |
-| `data/synthetic/` | Fictional responses and example codebooks |
-| `docs/ar/` | Arabic guides to analysis, interpretation and reporting |
-| `tests/` | Checks against expected results using synthetic data |
+Install the packages required for the full toolkit in R and in your Python environment. The reference checks also use psych and GPArotation.
 
-## Interpretation and responsible use
+```r
+install.packages(c("lavaan", "semTools", "psych", "GPArotation"))
+```
 
-- Reliability estimates apply to scores in a particular sample. Internal consistency alone cannot establish validity or unidimensionality.
-- Document how ordinal response categories are handled. For group comparisons, explain which loadings, thresholds or intercepts were constrained and why.
-- Describe the population represented by any norms. Avoid generalizing norms from one Arabic-speaking community to another without supporting evidence.
-- Keep participant records and clinical reports out of this repository, including issues and pull requests. Share only synthetic examples and materials you have permission to distribute.
+```sh
+python -m pip install numpy scipy matplotlib
+```
 
-## Contributing
+Python 05 and 06 call Rscript. The default Python 07 example also needs Rscript to generate CFA results. With an existing CFA output folder, Python 07 can instead read the reports directly. Ensure Rscript is on PATH. The full tests require both runtimes.
 
-Suggestions in Arabic and English are welcome. To propose an analysis, describe the research question, the response format and the output you would find useful. Include a small synthetic example if possible.
+## Study design and data care
 
-## License
+- The [demo](psychometrics-demo/demo_guide.md) uses group A for exploration and group B for confirmation. Group membership is fictional. Select your own samples according to the research design.
+- Keep an untouched copy of the raw responses. Enter integer categories and reverse keys in the codebook. Keep real data and individual reports outside the repository. Never publish clinical records, identifiers or restricted scale content.
+- Run 01 first to inspect issues. Resolve missing and repeated IDs at the source. Check response ranges, reverse keys, missingness and category counts before interpreting scores.
+- The default example uses a simple factor structure. The ordinal invariance workflow requires 4–10 categories observed in every group. The norms are unweighted empirical summaries. See the Arabic guides for restrictions and example commands.
 
-An open-source license is planned. The license has not yet been selected.
+## Verification and citation
+
+Run the relevant check in [tests](tests/) from the project root, for example `python tests/check_preparation.py`. For the synthetic reference comparisons run `Rscript tests/reference_review.R`. Review the saved CSV and package versions. Successful tests do not establish clinical validity.
+
+Use [CITATION.cff](CITATION.cff) for citation metadata and record the commit you used in your study. The code is distributed under the [MIT License](LICENSE).

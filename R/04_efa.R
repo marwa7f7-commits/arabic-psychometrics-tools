@@ -110,12 +110,16 @@ run04 <- function() {
   stopifnot(length(args)<=7,method %in% c("pearson","polychoric"),est %in% c("minres","paf"),
             rot %in% c("oblimin","promax"),reps>=20)
   prep <- new.env()
+  prep$require_ids <- TRUE
   sys.source("R/01_data_preparation.R",envir=prep)
   out <- prep$dest
   save <- function(file,x) write.csv(x,file.path(out,paste0(file,".csv")),row.names=FALSE,na="")
   keys <- prep$items$variable
   rows <- prep$scored
-  if (group!="ALL") rows <- rows[rows$group==group,,drop=FALSE]
+  if (group!="ALL") {
+    if (!"group" %in% names(rows)) stop("No group column. Specify ALL.")
+    rows <- rows[rows[["group"]]==group,,drop=FALSE]
+  }
   x <- as.matrix(rows[keys])
   x <- x[complete.cases(x),,drop=FALSE]
   n <- nrow(x); p <- ncol(x)

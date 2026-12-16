@@ -93,6 +93,7 @@ run03 <- function() {
   B <- if (length(args)>=2) as.integer(args[2]) else 1000L
   stopifnot(B>0)
   prep <- new.env()
+  prep$require_ids <- TRUE
   sys.source("R/01_data_preparation.R",envir=prep)
   metrics <- c("alpha_raw","alpha_standardized","omega_total","sem_alpha","alpha_ordinal")
   reports <- list()

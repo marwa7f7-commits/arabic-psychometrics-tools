@@ -115,7 +115,7 @@ def main():
     b = int(sys.argv[2]) if len(sys.argv)>2 else 1000
     if b<1:
         raise ValueError("Bootstrap count must be positive")
-    run = subprocess.check_output([sys.executable,"python/01_data_preparation.py",str(src)],text=True)
+    run = subprocess.check_output([sys.executable,"python/01_data_preparation.py",str(src), "--require-ids"],text=True)
     print(run.strip())
     out = Path(run.strip().split("flags. ",1)[1])
     groups = {}

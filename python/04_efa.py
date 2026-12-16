@@ -144,7 +144,7 @@ def main():
     if (method not in ("pearson","polychoric") or est not in ("minres","paf")
             or rot not in ("oblimin","promax") or reps<20):
         raise ValueError("Check options in the Arabic guide")
-    msg = subprocess.check_output([sys.executable,"python/01_data_preparation.py",src],text=True)
+    msg = subprocess.check_output([sys.executable,"python/01_data_preparation.py",src, "--require-ids"],text=True)
     out = Path(msg.strip().split("flags. ",1)[1])
     print(msg.strip(),flush=True)
     def read(path):
