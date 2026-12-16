@@ -71,4 +71,4 @@ Suggestions in Arabic and English are welcome. To propose an analysis, describe 
 
 ## License
 
-An open-source license is planned. The license has not yet been selected. 
+An open-source license is planned. The license has not yet been selected.

@@ -1,0 +1,11 @@
+/data/*
+!/data/synthetic/
+private/
+outputs/
+.env
+.venv/
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
+.ipynb_checkpoints/
