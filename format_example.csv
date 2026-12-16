@@ -1,0 +1,4 @@
+id,group,item_01,item_02,item_03,item_04
+S01,A,1,2,4,3
+S02,B,3,4,1,2
+S03,A,2,,3,4
