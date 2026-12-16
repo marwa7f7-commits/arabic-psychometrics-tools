@@ -1,7 +1,0 @@
-variable,label_ar,type,allowed_values,reverse_keyed
-id,معرّف اصطناعي,identifier,unique,
-group,المجموعة,nominal,A|B,
-item_01,البند الأول,ordinal,1|2|3|4,no
-item_02,البند الثاني,ordinal,1|2|3|4,no
-item_03,البند الثالث,ordinal,1|2|3|4,yes
-item_04,البند الرابع,ordinal,1|2|3|4,no
