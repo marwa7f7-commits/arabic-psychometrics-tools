@@ -1,5 +1,11 @@
 # Arabic Psychometrics Tools
 
+[![Psychometrics checks](https://github.com/marwa7f7-commits/arabic-psychometrics-tools/actions/workflows/psychometrics.yml/badge.svg?branch=main)](https://github.com/marwa7f7-commits/arabic-psychometrics-tools/actions/workflows/psychometrics.yml)
+[![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)](R/)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](python/)
+[![License MIT](https://img.shields.io/badge/License-MIT-147D64)](LICENSE)
+[![Cite this software](https://img.shields.io/badge/Cite-CFF-6747A0)](CITATION.cff)
+
 Research scripts in R and Python for evaluating Arabic-language psychological scales. The toolkit includes synthetic data, worked examples, Arabic guides and reproducible checks. The current development version has been tested on simulated data. Review the model assumptions and scoring rules for your study before using results in research.
 
 <div dir="rtl">
