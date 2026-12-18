@@ -2,13 +2,23 @@ cff-version: 1.2.0
 message: "If you use Arabic Psychometrics Tools in your research, please cite it using the metadata below."
 title: "Arabic Psychometrics Tools"
 type: software
+version: "1.0.0"
+license: MIT
 authors:
   - given-names: "Marwa"
     family-names: "Alshammari"
     orcid: "https://orcid.org/0009-0007-6564-755X"
 repository-code: "https://github.com/marwa7f7-commits/arabic-psychometrics-tools"
 url: "https://github.com/marwa7f7-commits/arabic-psychometrics-tools"
-abstract: "A toolkit in development for psychometric analysis of Arabic-language psychological scales using R and Python."
+abstract: >-
+  Arabic Psychometrics Tools provides R and Python scripts and Arabic guides
+  for researchers evaluating Arabic-language psychological scales. It covers
+  data screening, item analysis, reliability, exploratory and confirmatory
+  factor analysis, measurement invariance, convergent and discriminant
+  validity, and empirical score conversion. The repository includes synthetic
+  responses, automated tests and statistical reference comparisons.
+  The example scores are for demonstration only and do not provide clinical
+  norms or diagnostic thresholds.
 keywords:
   - psychometrics
   - clinical psychology
