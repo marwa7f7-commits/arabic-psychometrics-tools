@@ -72,7 +72,7 @@ d <- run("07_validity.R")
 constructs <- read(d,"constructs")
 pairs <- read(d,"pairs")
 compare("07 AVE",constructs$ave,semTools::AVE(fit,obs.var=FALSE),1e-7)
-compare("07 CR",constructs$cr_std,semTools::compRelSEM(fit,ord.scale=FALSE,obs.var=FALSE),1e-7)
+compare("07 CR",constructs$cr_std,unlist(semTools::compRelSEM(fit,ord.scale=FALSE,obs.var=FALSE)),1e-7)
 for (ord in c(FALSE,TRUE)) {
   h <- semTools::htmt(syntax,data=B,ordered=if(ord) names(B) else NULL,htmt2=FALSE,absolute=TRUE)
   compare(paste("07 HTMT ordinal",ord),if(ord) pairs$htmt_polychoric else pairs$htmt_pearson,h[lower.tri(h)],1e-6)
