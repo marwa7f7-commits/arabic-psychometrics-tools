@@ -1,0 +1,53 @@
+name: Psychometrics checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5.0"
+          use-public-rspm: true
+      - name: Install Python dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+      - name: Install and verify R dependencies
+        shell: Rscript {0}
+        run: |
+          pkgs <- c("lavaan", "semTools", "psych", "GPArotation")
+          install.packages(pkgs)
+          stopifnot(all(vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)))
+          print(sapply(pkgs, packageVersion))
+      - name: Run project tests
+        shell: bash
+        run: |
+          failed=0
+          for test in tests/check_*.py; do
+            echo "::group::$test"
+            if ! python "$test"; then
+              echo "::error file=$test::Test failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Compare statistical results with R references
+        run: Rscript tests/reference_review.R
