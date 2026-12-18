@@ -95,7 +95,7 @@ run_cfa <- function() {
         min(eigen(phi,symmetric=TRUE,only.values=TRUE)$values)<1e-7 ||
         any(diag(lavaan::lavInspect(fit,"theta"))<=0))
       stop(label,": inadmissible solution, check factor correlations and residuals")
-    fm <- capture(lavaan::fitMeasures(fit,rmsea.ci.level=.90))
+fm <- capture(lavaan::fitMeasures(fit))
     getfit <- function(key) if (key %in% names(fm)) unname(fm[key]) else NA_real_
     scaled <- function(key) getfit(if (method=="ML") key else paste0(key,".scaled"))
     summaries[[label]] <- data.frame(model=label,group=group,n=n,excluded=sum(!complete),
